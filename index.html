@@ -1859,7 +1859,7 @@ function drawSharp(c,r,cx,cy,S,fx2,fy2){if(!r.img||!r.img.complete||!r.img.natur
  c.save();c.translate(cx-42/256*wl,cy-54/256*S);c.rotate(-.5);
  var gl2=c.createRadialGradient(0,0,0,0,0,34/256*S);gl2.addColorStop(0,'rgba(255,255,255,.6)');gl2.addColorStop(1,'rgba(255,255,255,0)');
  c.fillStyle=gl2;c.beginPath();c.ellipse(0,0,34/256*wl,20/256*S,0,0,7);c.fill();c.restore()}
-function overlay(c,v,t,d){var fx2=v.fitX||v.fit,fy2=v.fitY||v.fit;osF=cl(Math.min(orn.size<=10?118:orn.size<=20?100:orn.size<=30?86:orn.size<=40?76:orn.size<=50?68:60,Math.min(BD*1.08*fx2,BD*1.05*fy2)*v.pc*(fy2>fx2*1.25?(orn.size<=20?1.8:1.5):(orn.size<=20?1.6:1.15)))/(BD*fy2*v.pc),.45,2.6);hitF=osF*fy2/fx2;bulbs(c,PATH,nbulb(),t,1);
+function overlay(c,v,t,d){var fx2=v.fitX||v.fit,fy2=v.fitY||v.fit;osF=cl(Math.min(orn.size<=10?118:orn.size<=20?100:orn.size<=30?86:orn.size<=40?76:orn.size<=50?68:60,Math.min(BD*1.08*fx2,BD*1.05*fy2)*v.pc*(fy2>fx2*1.25?1.35:(orn.size<=20?1.6:1.15)))/(BD*fy2*v.pc),.45,2.6);hitF=osF*fy2/fx2;bulbs(c,PATH,nbulb(),t,1);
  var pl2=1+.08*Math.sin(t*1.4)+pulse*.35;c.save();c.globalCompositeOperation='lighter';c.globalAlpha=cl(.5*pl2,0,1);
  c.drawImage(gold,CX-190*pl2,78-190*pl2,380*pl2,380*pl2);c.restore();
  var now=performance.now();
@@ -1954,7 +1954,7 @@ function size(v){var w=v.st.clientWidth,h=v.st.clientHeight;if(!w||!h)return;
  layout(v);v.bg=v.key==='room'?room(v):prevBg(v);v.tr=tree(v)}
 var rt=null;function resize(){clearTimeout(rt);rt=setTimeout(function(){Object.keys(V).forEach(function(k){if(V[k])size(V[k])});if(ready&&mode)now()},90)}
 function snapHi(sup){if(!ready)return null;var v=av()||V.room;if(!v||!v.buf)return null;now();
- var SUP=sup||3,fx3=v.fitX||v.fit,fy3=v.fitY||v.fit,osf=cl(Math.min(orn.size<=10?118:orn.size<=20?100:orn.size<=30?86:orn.size<=40?76:orn.size<=50?68:60,Math.min(BD*1.08*fx3,BD*1.05*fy3)*v.pc*(fy3>fx3*1.25?(orn.size<=20?1.8:1.5):(orn.size<=20?1.6:1.15)))/(BD*fy3*v.pc),.45,2.6);
+ var SUP=sup||3,fx3=v.fitX||v.fit,fy3=v.fitY||v.fit,osf=cl(Math.min(orn.size<=10?118:orn.size<=20?100:orn.size<=30?86:orn.size<=40?76:orn.size<=50?68:60,Math.min(BD*1.08*fx3,BD*1.05*fy3)*v.pc*(fy3>fx3*1.25?1.35:(orn.size<=20?1.6:1.15)))/(BD*fy3*v.pc),.45,2.6);
  var v2={key:v.key,iw:v.iw,ih:v.ih,pc:v.pc,pd:v.pd*SUP,dpr:v.dpr*SUP,fit:v.fit,fitX:v.fitX||v.fit,fitY:v.fitY||v.fit,ox:v.ox,oy:v.oy,fp:v.fp};
  var c2=document.createElement('canvas');c2.width=v.iw*v2.pd;c2.height=v.ih*v2.pd;
  var dc=c2.getContext('2d');dc.imageSmoothingEnabled=false;dc.drawImage(v.buf,0,0,v.iw,v.ih,0,0,v.iw*v2.pd,v.ih*v2.pd);
