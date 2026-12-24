@@ -1940,7 +1940,7 @@ function layout(v){if(v.key==='room'){v.fy=Math.round(v.ih*.82);
   v.paint={x:Math.round(v.iw*(nr?.52:.44)),y:Math.round(v.ih*(nr?.34:.17)),w:pw,h:Math.max(15,Math.round(pw*.7))};
   v.wreaths=[{x:Math.round(v.iw*(nr?.22:.36)),y:Math.round(v.ih*(nr?.44:.3)),r:cl(Math.round(v.iw*.028),7,22)},
    {x:Math.round(v.iw*(nr?.8:.58)),y:Math.round(v.ih*(nr?.4:.215)),r:cl(Math.round(v.iw*.024),6,19)},
-   {x:Math.round(v.iw*.84),y:Math.round(v.ih*(nr?.62:.56)),r:cl(Math.round(v.iw*.026),6,20)}];
+   {x:Math.round(v.iw*(v.ih/v.iw>1.15?.785:.84)),y:Math.round(v.ih*(nr?.62:.56)),r:cl(Math.round(v.iw*.026),6,20)}];
   v.sofa={x:Math.round(v.iw*(v.ih/v.iw>1.15?.94:.885)),y:Math.round(v.ih*.84),w:cl(Math.round(v.iw*.16),34,150),h:cl(Math.round(v.ih*.19),22,98)};
   v.table={x:Math.round(v.iw*.78),y:Math.round(v.ih*.955),w:cl(Math.round(v.iw*.13),18,100),h:cl(Math.round(v.ih*.07),9,44)};
   v.rug={x:Math.round(v.iw*.5),y:Math.round(v.ih*.955),rx:Math.round(v.iw*.36),ry:Math.max(3,Math.round(v.ih*.05))};
