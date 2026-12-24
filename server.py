@@ -23,6 +23,7 @@ HOST = os.environ.get("HOST", "0.0.0.0")
 
 lock = threading.Lock()
 balls = []
+version = 0
 
 
 def load():
@@ -89,7 +90,7 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if path == "/api/health":
             with lock:
-                self._json({"ok": True, "count": len(balls)})
+                self._json({"ok": True, "count": len(balls), "version": version})
             return
         if path == "/":
             self.path = "/index.html"
@@ -120,6 +121,7 @@ class Handler(SimpleHTTPRequestHandler):
                 balls.sort(key=lambda b: b["ts"])
                 del balls[:-MAX_BALLS]
                 save()
+                globals().__setitem__("version", version + 1)
             self._json({"ok": True, "id": item["id"]})
         return
 
@@ -135,6 +137,7 @@ class Handler(SimpleHTTPRequestHandler):
             balls[:] = [b for b in balls if b["id"] != bid]
             if len(balls) != before:
                 save()
+                globals().__setitem__("version", version + 1)
             self._json({"ok": True, "removed": before - len(balls)})
         return
 
