@@ -1560,10 +1560,11 @@ var Store=(function(){var K='snlog-ball-v10',subs=[],items=[],bc=null,warn=false
 function save(){if(!LS.s(K,JSON.stringify(items))&&!warn){warn=true;Toast.show('Хранилище недоступно — шарики живут до перезагрузки.','warn','💾')}}
 function emit(e){subs.forEach(function(f){try{f(e)}catch(x){}})}
 function post(m){if(bc)try{bc.postMessage(m)}catch(e){}}
-var knownSrv={},srvOn=false;
+var knownSrv={},srvOn=false;try{var sk=JSON.parse(LS.g('snlog-srvkeys-v1')||'null');if(sk)sk.forEach(function(id){knownSrv[id]=1})}catch(e){}
+function srvKeys(){try{LS.s('snlog-srvkeys-v1',JSON.stringify(Object.keys(knownSrv)))}catch(e){}}
 function srvPost(i){if(!srvOn||!i||String(i.id).indexOf('seed')===0)return;
- try{fetch('/api/balls',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(i)}).then(function(r){if(r.ok)knownSrv[i.id]=1}).catch(function(){})}catch(e){}}
-function srvDel(id){if(!srvOn||String(id).indexOf('seed')===0)return;delete knownSrv[id];
+ try{fetch('/api/balls',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(i)}).then(function(r){if(r.ok){knownSrv[i.id]=1;srvKeys()}}).catch(function(){})}catch(e){}}
+function srvDel(id){if(!srvOn||String(id).indexOf('seed')===0)return;delete knownSrv[id];srvKeys();
  try{fetch('/api/balls/'+encodeURIComponent(id),{method:'DELETE'}).catch(function(){})}catch(e){}}
 var lastVer=-1;
 function srvTick(){if(!srvOn)return;
@@ -1581,13 +1582,13 @@ function srvPull(){if(!srvOn)return;
    if(!items.some(function(x){return x.id===i.id})){
     while(items.length>=MAX){var o=items.shift();save();emit({t:'del',i:o,silent:true})}
     items.push(i);save();emit({t:'add',i:i,an:true})}}});
-  items.forEach(function(i){if(!srvIds[i.id]&&!knownSrv[i.id]&&String(i.id).indexOf('seed')!==0)srvPost(i)});
+  srvKeys();items.forEach(function(i){if(!srvIds[i.id]&&!knownSrv[i.id]&&String(i.id).indexOf('seed')!==0)srvPost(i)});
  }).catch(function(){})}
 function seed(){var S=[['Аня','santa','#FF6EC7',26],['Максим','reindeer','#2E86EB',22],['Соня','gift','#E63946',18],['Тимур','penguin','#1FA45B',9],
  ['Люда','snowman','#F5B301',5],['Дед Мороз','santa','#E63946',3],['Марк','star','#8B5CF6',1],['Алиса','snowman','#6FC7F0',.2]];
  return S.map(function(s,i){return{id:'seed'+i,name:s[0],color:s[2],photo:AV.url(s[1]),ts:Date.now()-s[3]*36e5}})}
 function init(){var raw=LS.g(K),L=null;if(raw)try{var p=JSON.parse(raw);if(Array.isArray(p))L=p}catch(e){}
- items=L||seed();if(!L)save();
+ items=(L||[]).filter(function(x){return String(x.id).indexOf('seed')!==0});if(!L||items.length!==(L||[]).length)save();
  try{bc=new BroadcastChannel('snlog');bc.onmessage=function(ev){var m=ev.data||{};
   if(m.t==='add'&&m.i&&!items.some(function(x){return x.id===m.i.id})){items.push(m.i);save();emit({t:'add',i:m.i,an:true})}
   else if(m.t==='del'){var k=items.findIndex(function(x){return x.id===m.id});if(k>-1){var it=items.splice(k,1)[0];save();emit({t:'del',i:it})}}
@@ -1598,7 +1599,7 @@ function init(){var raw=LS.g(K),L=null;if(raw)try{var p=JSON.parse(raw);if(Array
   var ids={};p.forEach(function(x){ids[x.id]=1});
   items.filter(function(x){return!ids[x.id]}).forEach(function(i){items=items.filter(function(x){return x.id!==i.id});emit({t:'del',i:i})});
   p.forEach(function(i){if(!items.some(function(x){return x.id===i.id})){items.push(i);emit({t:'add',i:i,an:true})}})}catch(x){}})}
-return{init:init,srv:function(){if(!srvOn&&/^https?:$/.test(location.protocol)&&typeof fetch==='function'){srvOn=true;MAX=72;srvPull();setInterval(srvTick,1200)}},all:function(){return items.slice()},get:function(id){return items.find(function(x){return x.id===id})},
+return{init:init,srv:function(){if(!srvOn&&/^https?:$/.test(location.protocol)&&typeof fetch==='function'){srvOn=true;MAX=72;if(!LS.g('snlog-srvkeys-v1')){items.forEach(function(x){if(String(x.id).indexOf('seed')!==0)knownSrv[x.id]=1});srvKeys()}srvPull();setInterval(srvTick,1200)}},all:function(){return items.slice()},get:function(id){return items.find(function(x){return x.id===id})},
  sub:function(f){subs.push(f)},
  add:function(i,op){op=op||{};if(!i||items.some(function(x){return x.id===i.id}))return;
   while(items.length>=MAX){var o=items.shift();save();emit({t:'del',i:o,silent:true});post({t:'del',id:o.id});Toast.show('На ёлке 60 шариков — сняли самый старый.','warn','🎄')}
