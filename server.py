@@ -16,7 +16,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "balls.json")
-MAX_BALLS = 50
+MAX_BALLS = 60
 MAX_PHOTO = 1_500_000  # chars of dataURL (~1.1 MB binary)
 PORT = int(os.environ.get("PORT", "8080"))
 HOST = os.environ.get("HOST", "0.0.0.0")
