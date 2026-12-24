@@ -58,7 +58,7 @@ body[data-v="self"] #nav{display:none}
 .links a:hover{color:var(--gh);background:rgba(255,197,61,.08)}
 .links a.on{color:var(--g)}
 .links a.on::after{content:'';position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--g),#FF8A3D)}
-.links .sm{display:none}.nav-r{margin-left:auto}
+.links .sm{display:none}#cta .sm{display:none}.nav-r{margin-left:auto}
 #cta{padding:10px 18px;font-size:14px;border-radius:12px}
 .hero{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:#0E0916}
 #stage{position:absolute;inset:0;z-index:0}
@@ -333,7 +333,7 @@ repeating-conic-gradient(#221930 0% 25%,#1D1529 0% 50%) 0 0/22px 22px;border:2px
 @media(max-width:1500px){.htitle p{font-size:16px;max-width:380px}
 .board{min-width:340px;padding:14px 18px 12px;margin-bottom:16px}.cell{min-width:52px}.cell b{font-size:33px}.sep{font-size:23px;padding-bottom:15px}.bl{font-size:15px}
 .stats .chip{font-size:15px;padding:10px 16px}.grid2{grid-template-columns:minmax(0,1fr) 410px;gap:26px}.invite{padding:32px 30px}.perf{margin-inline:-30px}}
-@media(max-width:1200px){.hgrid{grid-template-columns:1fr;gap:40px}.hleft{position:static}.grid2{grid-template-columns:1fr}
+@media(max-width:1200px){.hgrid{grid-template-columns:1fr;gap:40px}.hleft{position:static}.grid2{grid-template-columns:minmax(0,1fr)}.grid2>*{min-width:0}
 .prev{height:66vh;min-height:440px}.side-col{position:static;max-height:none;overflow:visible}
 #drawer{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:78vh;transform:translateY(calc(100% + 40px))}#drawer.on{transform:none}}
 @media(max-width:1000px){.htitle{left:16px;top:calc(var(--nav) + 14px);max-width:calc(100vw - 32px)}.htitle p{display:none}
@@ -341,14 +341,20 @@ repeating-conic-gradient(#221930 0% 25%,#1D1529 0% 50%) 0 0/22px 22px;border:2px
 .stats .chip{font-size:13px;padding:8px 13px}.stats .chip b{font-size:15px}
 .board{min-width:0;padding:11px 14px 10px;margin-bottom:14px}.cell{min-width:38px}.cell b{font-size:25px}.sep{font-size:17px;padding-bottom:12px}
 .bl{font-size:12.5px}.bh{font-size:11px}.cell span{font-size:10px}.hint{display:none}.sec{padding:80px 20px}.step{grid-template-columns:1fr}.step svg{max-width:230px}}
-@media(max-width:720px){body{font-size:16px}.links a{padding:8px;font-size:12.5px}.links .lg{display:none}.links .sm{display:inline}
+@media(max-width:720px){body{font-size:16px}.links a{padding:8px;font-size:12.5px}.links .lg{display:none}.links .sm{display:inline}#cta .lg{display:none}#cta .sm{display:inline}
 .links a[data-s=how]{display:none}#cta{padding:9px 12px;font-size:12.5px}.logo .word{display:none}
 .stats .chip{font-size:11.5px;padding:7px 10px}.stats .chip b{font-size:13px}
 .phead .side{margin-left:0;width:100%}.page{padding-inline:14px}.invite{padding:26px 20px}.perf{margin-inline:-20px}
 .isteps span{font-size:13px}.imeta{margin-left:0;text-align:left;width:100%}.roster{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:13px}
 .gc{padding:18px 13px}.gc img{width:96px;height:96px}.gc h4{font-size:16px}.ctl{grid-template-columns:110px 1fr 44px}
 .swrap{padding-top:100px}.ghead .lead{min-width:0}.orb{--os:min(300px,78vw)}.orb.sm{--os:min(212px,56vw)}.scard{padding:24px 18px}
-#pcModal{padding:18px 16px}.pcHead h3{font-size:21px}.pcCtl .seg{min-width:100%}.pcAct .btn{min-width:100%}}
+#pcModal{padding:18px 16px}.pcHead h3{font-size:21px}.pcCtl .seg{min-width:100%}.pcAct .btn{min-width:100%}
+.seg button{white-space:normal;line-height:1.25;font-size:14px}.tabs button{font-size:15px}
+#nav{padding:0 10px;gap:8px}
+.qrwrap{padding:14px;max-width:100%}#iQR{width:min(260px,100%)!important;height:auto!important;aspect-ratio:1/1}
+.invite{padding:26px 16px}.perf{margin-inline:-16px}.stamp{padding:6px 10px}.stamp b{font-size:12px}
+.prog span{font-size:13px;padding:8px 11px}
+.stats{top:calc(var(--nav) + 140px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{transition-duration:.01s}}
 @media print{body::before,.grain,#nav,#toasts,#conf,#scrim,#drawer,.phead,.side-col,.hint,#pcScrim,#pcModal{display:none!important}
 #v-tree,#v-gar,#v-self{display:none!important}.page{padding:0!important}.grid2{display:block!important}
