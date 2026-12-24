@@ -1935,7 +1935,7 @@ function mk(key){var st=stages[key];if(!st)return null;var cv=document.createEle
 function layout(v){if(v.key==='room'){v.fy=Math.round(v.ih*.82);
   var fw=cl(Math.round(v.iw*.23),30,104),fh=Math.round(cl(fw*1.02,32,116)),fx=Math.max(Math.round(fw*.64),Math.round(v.iw*.2)),y0=v.fy-fh;
   v.fp={x:fx,y:v.fy-fh/2,w:fw,h:fh};v.cw=Math.max(8,Math.round(fw*.6));
-  v.win={x:Math.round(v.iw*(v.ih/v.iw>1.15?.92:.86)),y:Math.round(v.ih*.36),w:cl(Math.round(v.iw*.13),16,54),h:cl(Math.round(v.ih*.3),24,84)};
+  v.win={x:Math.round(v.iw*(v.ih/v.iw>1.15?.92:.86)),y:Math.round(v.ih*(v.ih/v.iw>1.15?.60:.36)),w:cl(Math.round(v.iw*.13),16,54),h:cl(Math.round(v.ih*.3),24,84)};
   var nr=v.iw<340,pw=cl(Math.round(v.iw*.125),22,88);
   v.paint={x:Math.round(v.iw*(nr?.52:.44)),y:Math.round(v.ih*(nr?.34:.17)),w:pw,h:Math.max(15,Math.round(pw*.7))};
   v.wreaths=[{x:Math.round(v.iw*(nr?.22:.36)),y:Math.round(v.ih*(nr?.44:.3)),r:cl(Math.round(v.iw*.028),7,22)},
