@@ -1948,12 +1948,12 @@ function layout(v){if(v.key==='room'){v.fy=Math.round(v.ih*.82);
   var wf=v.iw<200?.99:v.iw<340?.9:.96,tp=Math.round(70/v.pc),bo=Math.round(4/v.pc);
   v.fit=Math.min(v.iw*wf/BB.w,(v.ih-tp-bo)/BB.h);
   var zoom=(v.iw>=260&&v.ih/v.iw<=1.15)?1.08:1;v.fit*=zoom;v.fitX=v.fit;v.fitY=v.fit;
-  if(v.ih/v.iw>1.15){v.fitY=cl(v.ih*.78/BB.h,v.fit,v.fit*2.4);v.fitX*=0.84}
+  if(v.ih/v.iw>1.15){v.fitY=cl(v.ih*.78/BB.h,v.fit,v.fit*2.4);v.fitX*=1.08}
   v.ox=v.iw*(zoom>1?.5:.52)-CX*v.fitX;v.oy=v.ih-bo-BB.y1*v.fitY;
   if(zoom>1)v.oy=v.ih-bo-BB.y1*v.fitY;
   else if(BB.y0*v.fitY+v.oy<tp)v.oy=tp-BB.y0*v.fitY}
  else{v.fit=Math.min(v.iw*.97/BB.w,(v.ih-12)/BB.h);if(v.iw>=260&&v.ih/v.iw<=1.15)v.fit*=1.08;v.fitX=v.fit;v.fitY=v.fit;
-  if(v.ih/v.iw>1.15)v.fitY=cl(v.ih*.8/BB.h,v.fit,v.fit*2.4);
+  if(v.ih/v.iw>1.15){v.fitY=cl(v.ih*.8/BB.h,v.fit,v.fit*2.4);v.fitX*=1.08}
   v.ox=v.iw*.5-CX*v.fitX;v.oy=(v.ih-BB.h*v.fitY)/2-BB.y0*v.fitY}}
 function size(v){var w=v.st.clientWidth,h=v.st.clientHeight;if(!w||!h)return;
  var dpr=Math.min(devicePixelRatio||1,w<700?3:2),pc=cl(G.px,2,6);if(w<700)pc=1;else if(w<1100)pc=Math.min(pc,3);
