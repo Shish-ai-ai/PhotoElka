@@ -357,6 +357,7 @@ repeating-conic-gradient(#221930 0% 25%,#1D1529 0% 50%) 0 0/22px 22px;border:2px
 .invite{padding:26px 16px}.perf{margin-inline:-16px}.stamp{padding:6px 10px}.stamp b{font-size:12px}
 .prog span{font-size:13px;padding:8px 11px}
 .stats{top:calc(var(--nav) + 198px);right:auto;left:16px;flex-direction:row;flex-wrap:wrap;align-items:flex-start;max-width:calc(100vw - 32px)}
+#stage canvas,#gStage canvas{image-rendering:auto}
 .sact{flex-direction:column}.sact .btn{flex:none;width:100%}.btn{padding:15px 20px;font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{transition-duration:.01s}}
 @media print{body::before,.grain,#nav,#toasts,#conf,#scrim,#drawer,.phead,.side-col,.hint,#pcScrim,#pcModal{display:none!important}
@@ -1933,7 +1934,7 @@ function layout(v){if(v.key==='room'){v.fy=Math.round(v.ih*.82);
   if(v.ih/v.iw>1.15)v.fitY=cl(v.ih*.8/BB.h,v.fit,v.fit*2.4);
   v.ox=v.iw*.5-CX*v.fitX;v.oy=(v.ih-BB.h*v.fitY)/2-BB.y0*v.fitY}}
 function size(v){var w=v.st.clientWidth,h=v.st.clientHeight;if(!w||!h)return;
- var dpr=Math.min(devicePixelRatio||1,2),pc=cl(G.px,2,6);if(w<700)pc=Math.min(pc,2);else if(w<1100)pc=Math.min(pc,3);
+ var dpr=Math.min(devicePixelRatio||1,2),pc=cl(G.px,2,6);if(w<700)pc=1;else if(w<1100)pc=Math.min(pc,3);
  var pd=Math.max(2,Math.round(pc*dpr));v.dpr=dpr;v.pd=pd;v.pc=pd/dpr;
  v.iw=Math.max(60,Math.ceil(w*dpr/pd));v.ih=Math.max(60,Math.ceil(h*dpr/pd));
  v.cv.width=Math.round(w*dpr);v.cv.height=Math.round(h*dpr);v.buf=layer(v.iw,v.ih);v.sl=null;
