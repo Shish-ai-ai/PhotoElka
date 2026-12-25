@@ -2090,7 +2090,7 @@ function pick(id){var i=Store.get(id);if(!i)return;
  scrollTo({top:0,behavior:RM?'auto':'smooth'});setTimeout(function(){Scene.focus(id);open(i)},RM?60:420)}
 
 /* ---------- ссылка ---------- */
-var URL_SELF=(function(){try{var u=new URL(location.href);u.hash='self';return u.href}catch(e){return location.href+'#self'}})();
+var URL_SELF=(function(){try{if(/^https?:$/.test(location.protocol))return location.origin+'/self';var u=new URL(location.href);u.hash='self';return u.href}catch(e){return location.href+'#self'}})();
 var hosted=/^https?:$/.test(location.protocol);
 function copy(){function ok(){Toast.show('Ссылка скопирована — отправляй гостям!','ok','🔗')}
  function bad(){Toast.show('Скопируй вручную: '+esc(URL_SELF),'warn','🔗',null,7000)}
@@ -2416,7 +2416,7 @@ var inited=false;
 function ensure(){if(inited)return;inited=true;
  try{Scene.init(Store.all())}catch(e){if(window.console)console.error(e);Toast.show('Сцена не запустилась — показана статичная ёлка.','warn','🎄')}
  syncUI()}
-function view(){var h=location.hash.replace(/^#/,'');return h==='self'?'self':h==='gar'?'gar':h==='qr'?'qr':'tree'}
+function view(){try{if(new URLSearchParams(location.search).has('self'))return 'self'}catch(e){}var h=location.hash.replace(/^#/,'');return h==='self'?'self':h==='gar'?'gar':h==='qr'?'qr':'tree'}
 function applyLock(){var adm=SS.g('snlog-admin')==='1';var locked=!adm&&matchMedia('(max-width:720px)').matches;document.body.classList.toggle('locked',locked);if(locked){var h=location.hash.replace(/^#/,'');if(h==='gar'||h==='qr')location.hash='home'}return locked}
 function route(){var v=view();applyLock();
  $('#v-tree').classList.toggle('hidden',v!=='tree');$('#v-qr').classList.toggle('hidden',v!=='qr');

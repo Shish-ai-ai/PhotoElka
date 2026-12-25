@@ -92,6 +92,16 @@ class Handler(SimpleHTTPRequestHandler):
             with lock:
                 self._json({"ok": True, "count": len(balls), "version": version})
             return
+        if path in ("/self", "/add"):
+            body = (b"<!doctype html><meta charset=utf-8><title>PhotoElka</title>"
+                    b"<script>location.replace('/#self')</script>")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if path == "/":
             self.path = "/index.html"
         return super().do_GET()
